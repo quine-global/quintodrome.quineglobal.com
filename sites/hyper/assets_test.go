@@ -16,6 +16,10 @@ func TestClassifyAsset(t *testing.T) {
 		// Windows
 		{"QuineHyper.Setup.4.0.0.exe", "windows", "x64", true},
 		{"QuineHyper.Setup.4.0.0-q.exe", "windows", "x64", true},
+		{"Hyper-4.0.0-q-canary.26.exe", "windows", "x64", true},
+		// The reproducible build ships beside it: never the download or update.
+		{"Hyper-4.0.0-q-canary.26-reproducible.exe", "", "", false},
+		{"Hyper-4.0.0-q-canary.26-reproducible.SHA256SUMS", "", "", false},
 
 		// macOS
 		{"QuineHyper-4.0.0.dmg", "mac", "x64", true},

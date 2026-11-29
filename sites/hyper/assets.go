@@ -6,6 +6,11 @@ import "strings"
 func classifyAsset(name string) (os, arch string, ok bool) {
 	l := strings.ToLower(name)
 	switch {
+	// The reproducible build of the Windows installer (Hyper's flake.nix)
+	// ships beside the one the Windows runner builds; that one is what
+	// people download and update to.
+	case strings.Contains(l, "-reproducible"):
+		return "", "", false
 	case strings.HasSuffix(l, ".exe"):
 		return "windows", "x64", true
 	case strings.Contains(l, "arm64") && strings.HasSuffix(l, ".dmg"):
